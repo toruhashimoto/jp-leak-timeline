@@ -10609,6 +10609,34 @@
       ],
       causes: ["vendor"], causeText: "株式会社プレイドが提供するメール配信システム「KARTE」と連携し、保護者に対して写真購入案内などのお知らせを行っていました",
       certainty: "possible"
+    },
+    "インターネットイニシアティブ（IIJ）（ISP向けMailSaaSソリューション）": {
+      officialUrl: "https://www.iij.ad.jp/news/pressrelease/2026/1130.html",
+      events: [
+        E("anomaly", "2026-11-19", "同サービスを利用する事業者から、メールサービスの不審な利用記録について相談を受けた", "@"),
+        E("access_confirmed", "2026-11-26", "サーバー1台で不正アクセスの痕跡を確認し、ネットワークから切り離した", "@"),
+        E("disclosed", "2026-11-30", "「ISP向けMailSaaSソリューション」への不正アクセスについて 2026年11月30日", "@")
+      ],
+      causes: [], causeText: "第三者による不正アクセス",
+      certainty: "possible"
+    },
+    "学校法人武蔵野大学": {
+      officialUrl: "https://ef.musashino-u.ac.jp/news/20261130-9041.html",
+      events: [
+        E("incident", "2026-06-15", "2026年6月15日に確認された第三者による不正アクセス及びランサムウェア感染について", "@"),
+        E("disclosed", "2026-11-30", "不正アクセスに伴うシステム障害について（第三報） 2026年11月30日", "@")
+      ],
+      causes: ["ransomware", "vuln", "credential"], causeText: "本法人が利用していたVPNシステムの脆弱性及び、フィッシング等により不正に取得された認証情報が悪用されたことにより、第三者による不正アクセスが行われた可能性が高い",
+      certainty: "confirmed"
+    },
+    "コスモ石油マーケティング（コスモMyカーリース／livepass経由）": {
+      officialUrl: "https://www.cosmo-energy.co.jp/content/dam/corp/jp/ja/topics/2026/261130-01/261130jp_01.pdf",
+      events: [
+        E("incident", "2026-11-16", "2026年11月16日、livepass社の業務システムに対する第三者による不正アクセスが発生しました", "@"),
+        E("disclosed", "2026-11-30", "「コスモMyカーリース」に関する外部委託先への不正アクセスによる個人情報漏えいについてのお詫びとお知らせ 2026年11月30日", "@")
+      ],
+      causes: ["vendor"], causeText: "業務委託先の業務システムに対する第三者による不正アクセス",
+      certainty: "confirmed"
     }
   };
 
