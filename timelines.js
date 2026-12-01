@@ -10637,6 +10637,56 @@
       ],
       causes: ["vendor"], causeText: "業務委託先の業務システムに対する第三者による不正アクセス",
       certainty: "confirmed"
+    },
+    "情報通信ネットワーク・登記簿図書館（JTNマップ・登記簿図書館）": {
+      officialUrl: "https://xn--lcss68alvlysfomtekv.com/oshirase_20261201.html",
+      events: [
+        E("incident", "2026-11-20", "2026年11月20日から不正アクセスされていたことが判明しました", "@"),
+        E("leak_possible", "2026-11-23", "2026年11月23日に、契約者情報および利用者情報を外部のサーバへ送信する操作が行われていたことを確認しました", "@"),
+        E("anomaly", "2026-11-30", "2026年11月30日、サーバの点検作業において、身に覚えのない不正なプログラムが設置されていることを発見しました", "@"),
+        E("disclosed", "2026-12-01", "不正アクセスによる情報漏洩のお詫びとお知らせ 2026年12月1日（第3版）", "@")
+      ],
+      causes: ["vuln"], causeText: "侵入に使われた脆弱性の修正を行いました",
+      certainty: "possible",
+      dataNote: "公式発表は第3版（2026年12月1日）で確認しました。まとめ記事では第2版として紹介されています。"
+    },
+    "小林製薬（KARTE経由）": {
+      officialUrl: "https://www.kobayashi.co.jp/newsrelease/2026/20261201_02/",
+      events: [
+        E("disclosed", "2026-12-01", "外部サービス（KARTE）への不正アクセスに伴う個人情報漏えいに関するお詫びとお知らせ 2026年12月1日", "@")
+      ],
+      causes: ["vendor"], causeText: "第三者が同社サーバーの脆弱性を悪用してシステムやデータベースの接続用認証情報を窃取し、データベース等からデータを外部に読み出したことにより発生した",
+      certainty: "confirmed",
+      dataNote: "公式発表にプレイド社から報告を受けた日付等の明記がないため、イベントは公表日のみとしています。"
+    },
+    "スルッとKANSAI（スルッとQRtto基盤／ウェルネット経由）": {
+      officialUrl: "https://www.surutto.com/newsrelease/release/s261201.pdf",
+      events: [
+        E("incident", "2026-10-19", "2026年10月19日に第三者がスルッとQRtto基盤へ不正にアクセスしていたことが判明しました", "@"),
+        E("vendor_notified", "2026-11-26", "当社は2026年11月26日に本件の報告を受領し、影響範囲の確認を進めるとともに、2026年11月27日に個人情報保護委員会へ報告を行いました", "@"),
+        E("disclosed", "2026-12-01", "スルッとQRtto基盤における不正アクセスに関するお知らせ 2026年12月1日", "@")
+      ],
+      causes: ["vendor", "config"], causeText: "本事案の原因となった設定上の問題については既に対策を実施し、是正済みであるとの報告を受けております",
+      certainty: "possible"
+    },
+    "MBS（毎日放送／MBSFLight）": {
+      officialUrl: "https://www.mbs.jp/kouhou/log/9f38f737e042ab50334a23b0ceec6a79df12147d.pdf",
+      events: [
+        E("anomaly", "2026-11-29", "11月29日より同システムにおけるメール通知の不具合に関する問い合わせが寄せられ", "@"),
+        E("access_confirmed", "2026-11-30", "発覚日時 2026年11月30日16時30分頃", "@"),
+        E("disclosed", "2026-12-01", "当社素材搬入システム「MBSFLight」への不正アクセスに関するお詫びとお知らせ 2026年12月1日", "@")
+      ],
+      causes: [], causeText: "海外からの不正侵入およびデータベース操作の痕跡が確認されました",
+      certainty: "possible"
+    },
+    "東北地方整備局（業務委託先／柴田工事調査経由）": {
+      officialUrl: "https://www.thr.mlit.go.jp/Bumon/kisya/kisyah/images/109686_1.pdf",
+      events: [
+        E("anomaly", "2026-09-20", "令和8年9月20日、事業者の社員が社内サーバの異常を確認しました", "@"),
+        E("disclosed", "2026-12-01", "業務委託先において個人情報の漏えいの可能性があったことに関するお知らせ 令和8年12月1日", "@")
+      ],
+      causes: ["vendor", "ransomware"], causeText: "第三者による不正アクセスを受け、ランサムウェア攻撃による被害が発生したことに伴い",
+      certainty: "possible"
     }
   };
 
