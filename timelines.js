@@ -10688,6 +10688,58 @@
       causes: ["vendor", "ransomware"], causeText: "第三者による不正アクセスを受け、ランサムウェア攻撃による被害が発生したことに伴い",
       certainty: "possible"
     }
+    ,
+    "ラクスル（KARTE経由）": {
+      officialUrl: "https://corp.raksul.com/news/press/20261202_raksul_karte_notion/",
+      events: [
+        E("incident", "2026-11-13", "プレイド社の発表によると、2026年11月13日未明にKARTEへの第三者による不正アクセスが発生し、同日中に全サービスが停止されております", "@"),
+        E("vendor_notified", "2026-11-24", "11月24日、当社はプレイド社より漏えいおよびその可能性があるデータの影響範囲について報告を受領した後、詳細の確認を行い、11月30日に回答を得ております", "@"),
+        E("disclosed", "2026-12-02", "当社が利用するクラウドサービスの不正アクセスおよび情報漏えいに関するお知らせ 2026年12月2日", "@")
+      ],
+      causes: ["vendor"], causeText: "当社が利用する外部のクラウドサービス「KARTE」（株式会社プレイド提供）において、第三者による不正アクセスが発生し",
+      certainty: "possible"
+    },
+    "ラクスル（Notion AI／Fireworks AI経由）": {
+      officialUrl: "https://corp.raksul.com/news/press/20261202_raksul_karte_notion/",
+      events: [
+        E("vendor_notified", "2026-11-09", "2026年11月9日、Notion社より、同社の委託先であるFireworks AI社への第三者による不正アクセスにより、当社がAI機能「Notion AI」を利用した際のやり取りの記録のうち、Notion社がFireworks AI社へ送っていたものの一部が外部に漏えいしたことの連絡を受けました", "@"),
+        E("disclosed", "2026-12-02", "当社が利用するクラウドサービスの不正アクセスおよび情報漏えいに関するお知らせ 2026年12月2日", "@")
+      ],
+      causes: ["vendor"], causeText: "同社の委託先であるFireworks AI社への第三者による不正アクセスにより",
+      certainty: "confirmed",
+      dataNote: "対象期間は2026年10月5日から10月24日までの利用分で、不正アクセスの発生日は公式発表に明記されていないため、イベントは連絡を受けた日と公表日のみとしています。"
+    },
+    "ビューカード（VIEW's NET）": {
+      officialUrl: "https://www.jreast.co.jp/card/news/pdf/20261202.pdf",
+      events: [
+        E("incident", "2026-11-30", "弊社の会員サイトである「VIEW’s NET」におきまして、2026年11月30日に外部からの不正アクセスにより一部のお客さまの氏名や住所等の個人情報が漏えいしたことが、翌12月1日に判明しました", "@"),
+        E("leak_confirmed", "2026-12-01", "翌12月1日に判明しました", "@"),
+        E("disclosed", "2026-12-02", "不正アクセスに伴う個人情報漏えいについて 2026年12月2日", "@")
+      ],
+      causes: [], causeText: "調査中",
+      certainty: "confirmed"
+    },
+    "京都銀行（ローンデジタルプラットフォーム／NTTデータ経由）": {
+      officialUrl: "https://www.kyotobank.co.jp/news/2026/1202_01.pdf",
+      events: [
+        E("anomaly", "2026-11-30", "11月30日(月)に、LDPfへの不正アクセスをNTTデータが検知し、直ちにWEBシステムを停止しました", "@"),
+        E("disclosed", "2026-12-02", "弊行が利用する外部システムへの不正アクセスによる個人情報漏えいに関するお詫びとお知らせ 2026年12月2日", "@")
+      ],
+      causes: ["vendor"], causeText: "株式会社NTTデータが提供するWEBシステム「ローンデジタルプラットフォーム®（以下、LDPf）」において、今般、当該システムで保有する弊行のお客さまの情報の一部が不正アクセス者に参照された可能性があり",
+      certainty: "confirmed",
+      dataNote: "漏えいの事実を確認した日は公式発表に明記されていないため、イベントは検知日と公表日のみとしています。"
+    },
+    "ミズノ（施設運営管理システム「BIZ MANAGER」）": {
+      officialUrl: "https://corp.mizuno.com/jp/news/20261202",
+      events: [
+        E("incident", "2026-11-25", "2026年11月25日、「BIZ MANAGER」の管理画面および関連する環境に第三者から不正アクセスがあり、個人情報を含む画面の閲覧、CSVファイルのダウンロード、内部機能へのアクセスなどが行われたことを確認しました", "@"),
+        E("disclosed", "2026-11-27", "2026年11月27日に公表しました、ミズノ株式会社およびミズノスポーツサービス株式会社が運営するスポーツ施設で利用している施設運営管理システム「BIZ MANAGER」への第三者による不正アクセスおよび個人情報漏えいについて", "@"),
+        E("update", "2026-12-02", "「BIZ MANAGER」への不正アクセスによる個人情報漏えいに関するおわびとお知らせ（第二報） 2026年12月2日", "@")
+      ],
+      causes: [], causeText: null,
+      certainty: "possible",
+      dataNote: "INCIDENTSには第二報（2026年12月2日、対象が80施設・約5万5千件に拡大）の公表日で掲載しています。第一報（2026年11月27日）は2施設・21,217人でした。"
+    }
   };
 
   Object.values(T).forEach(t => t.events.forEach(e => { if (e.src === "@") e.src = t.officialUrl; }));
