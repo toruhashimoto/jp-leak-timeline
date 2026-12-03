@@ -10740,6 +10740,45 @@
       certainty: "possible",
       dataNote: "INCIDENTSには第二報（2026年12月2日、対象が80施設・約5万5千件に拡大）の公表日で掲載しています。第一報（2026年11月27日）は2施設・21,217人でした。"
     }
+    ,
+    "厚生労働省（共育プロジェクト／博報堂・コクーンエイト経由）": {
+      officialUrl: "https://www.mhlw.go.jp/stf/newpage_77767.html",
+      events: [
+        E("disclosed", "2026-12-03", "委託事業に係る不正アクセスによる個人情報の漏えいのおそれについて 令和8年12月3日", "@")
+      ],
+      causes: ["vendor"], causeText: "厚生労働省との委託契約に基づき同社が運営するウェブサイト（「共育プロジェクト」サイト等）に対して第三者による不正アクセスにより",
+      certainty: "possible",
+      dataNote: "不正アクセスの発生日・検知日は公式発表に明記されていないため、イベントは公表日のみとしています。"
+    },
+    "アクル（ASUKA Account Protection・Chant）": {
+      officialUrl: "https://akuru-inc.com/news/2026-12-3/",
+      events: [
+        E("leak_possible", "2026-11-19", "2026年11月19日、調査の結果、当該システムに関連する個人情報について、外部への漏えいのおそれがあることを認識いたしました", "@"),
+        E("disclosed", "2026-12-03", "当社システムへの不正アクセスによる個人情報の漏えいのおそれに関するお知らせとお詫び 2026年12月3日", "@")
+      ],
+      causes: [], causeText: "不正アクセスの具体的な侵入経路および根本原因については、引き続き調査を進めております",
+      certainty: "possible"
+    },
+    "北國銀行（来店予約システム）": {
+      officialUrl: "https://www.hokkokubank.co.jp/other/news/2026/pdf/20261203.pdf",
+      events: [
+        E("incident", "2026-12-01", "12月1日の夜間から12月2日朝にかけて、同システムに対する外部からの不審なアクセスが行われたことが判明しました", "@"),
+        E("anomaly", "2026-12-02", "2026年12月2日、来店予約システムにおいて通常とは異なる予約状況を確認したことから調査を開始した結果", "@"),
+        E("disclosed", "2026-12-03", "来店予約システムへの不正アクセスによるお客さま情報漏えいに関するお詫びとお知らせ 2026年12月3日", "@")
+      ],
+      causes: [], causeText: null,
+      certainty: "confirmed",
+      dataNote: "不正アクセスは2026年12月1日夜間から12月2日朝にかけて行われたとされ、発生イベントの日付は開始日の12月1日としています。"
+    },
+    "アステリア（契約管理システム）": {
+      officialUrl: "https://jp.asteria.com/news/2026120346734/",
+      events: [
+        E("disclosed", "2026-12-03", "不正アクセスの可能性に関するご報告 2026年12月3日", "@")
+      ],
+      causes: [], causeText: null,
+      certainty: "possible",
+      dataNote: "不正アクセスの発生日・検知日は公式発表に明記されていないため、イベントは公表日のみとしています。"
+    }
   };
 
   Object.values(T).forEach(t => t.events.forEach(e => { if (e.src === "@") e.src = t.officialUrl; }));
