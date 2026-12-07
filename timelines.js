@@ -10808,6 +10808,39 @@
       ],
       causes: ["vuln"], causeText: "オートスタイルの一部システム上の脆弱性を悪用されたことが原因",
       certainty: "possible"
+    },
+    "オロ（applog）": {
+      officialUrl: "https://www.oro.com/ja/pressrelease/2026/20261207.html",
+      events: [
+        E("incident", "2026-12-04", "12月4日以降、第三者が本サービスに不正にアクセスし、お客様情報の一部を窃取していたことが判明", "@"),
+        E("access_confirmed", "2026-12-06", "2026年12月6日（日）5時53分頃、本サービスに対する第三者による不正アクセスを確認いたしました", "@"),
+        E("disclosed", "2026-12-07", "当社サービス「applog」への不正アクセスによる情報漏えいに関するお詫びとお知らせ 2026年12月7日", "@")
+      ],
+      causes: [], causeText: null,
+      certainty: "confirmed",
+      dataNote: "不正アクセスの開始日は公式発表で「12月4日以降」とされており、12月4日を発生日として扱っています。対象となるお客様の数および件数は確認中です。"
+    },
+    "筑後市（公式ホームページ）": {
+      officialUrl: "https://www.city.chikugo.lg.jp/shisei/_6166/_1882/_32200.html",
+      events: [
+        E("vendor_notified", "2026-11-04", "ホームページ保守事業者から連絡があり、不正アクセスが判明", "@"),
+        E("leak_confirmed", "2026-12-02", "事業者から第2報（漏えい範囲の確定など）", "@"),
+        E("disclosed", "2026-12-07", "不正アクセスによる個人情報漏えいについて 2026年12月7日", "@")
+      ],
+      causes: ["vuln"], causeText: "ホームページのプログラムの脆弱性を突いた、第三者による不正アクセス",
+      certainty: "confirmed"
+    },
+    "エレコム（ELECOM Healthcare Cloud）": {
+      officialUrl: "https://www.elecom.co.jp/news/important/20261207-01/",
+      events: [
+        E("exposure", null, "2023年6月から2026年11月11日までの間、「ELECOM Healthcare Cloud」に登録されたお客様の一部情報が、外部から閲覧、取得、更新、追加または削除ができる状態にあった", "@"),
+        E("anomaly", "2026-11-11", "2026年11月11日に通常とは異なるアクセスを確認して調査を行い", "@"),
+        E("leak_possible", "2026-11-12", "11月12日に当該状態にあったことを確認いたしました", "@"),
+        E("disclosed", "2026-12-07", "「ELECOM Healthcare」「ECLEAR plus」「ECLEAR」「HELLO!」をご利用のお客様へ ELECOM Healthcare Cloudにおけるお客様情報の漏えいのおそれに関するお詫びとお知らせ 2026.12.07", "@")
+      ],
+      causes: ["config"], causeText: "「ELECOM Healthcare Cloud」の一部機能において、アクセス制御に関する設定が適切に行われていなかったことにより発生",
+      certainty: "possible",
+      dataNote: "設定不備が発生した時期は公式発表で「2023年6月」と月までしか示されていないため、exposure の date は null としています。"
     }
   };
 
