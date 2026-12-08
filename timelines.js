@@ -10841,6 +10841,16 @@
       causes: ["config"], causeText: "「ELECOM Healthcare Cloud」の一部機能において、アクセス制御に関する設定が適切に行われていなかったことにより発生",
       certainty: "possible",
       dataNote: "設定不備が発生した時期は公式発表で「2023年6月」と月までしか示されていないため、exposure の date は null としています。"
+    },
+    "パルグループホールディングス（PAL CLOSET）": {
+      officialUrl: "https://www.release.tdnet.info/inbs/140120261208593063.pdf",
+      events: [
+        E("access_confirmed", "2026-12-01", "2026年12月1日、株式会社パルが運営するECサイト「PAL CLOSET」のシステムに対する第三者からの不正アクセスが判明いたしました", "@"),
+        E("disclosed", "2026-12-08", "当社連結子会社のシステムへの不正アクセスによる個人情報漏えいに関するお詫びとお知らせ 2026年12月8日", "@")
+      ],
+      causes: ["vuln"], causeText: "システムの一部に存在した脆弱性を悪用した第三者による不正アクセス",
+      certainty: "confirmed",
+      dataNote: "第1報は株式会社パルが2026年12月2日に公表し、本タイムラインの公表イベントは、規模（約960万件）を確定した2026年12月8日のパルグループホールディングスの適時開示としています。"
     }
   };
 
