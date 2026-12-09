@@ -146,6 +146,58 @@
       `<span class="sep"><i class="sw ms"></i>AIモデル</span><span><i class="sw ms cn"></i>AIモデル（中国系）</span>`;
   }
 
+  // ---- 累積グラフ（公表件数／漏洩件数） ----
+  function cumChart(id, per, pre, fmtY, fmtEnd, title, desc) {
+    const vals = [];
+    let acc = pre;
+    DAYS.forEach(d => { acc += per[d] || 0; vals.push(acc); });
+    const max = vals[vals.length - 1] || 1;
+    const step = fmtY.step(max), yMax = Math.ceil(max / step) * step;
+    const W = 520, H = 220, ML = 46, MR = 10, MT = 22, MB = 24;
+    const pw = (W - ML - MR) / DAYS.length;
+    const yOf = v => MT + (H - MT - MB) * (1 - v / yMax);
+    const out = [];
+    for (let v = 0; v <= yMax; v += step) {
+      out.push(`<line x1="${ML}" x2="${W - MR}" y1="${yOf(v)}" y2="${yOf(v)}" class="grid"/>`);
+      out.push(`<text x="${ML - 6}" y="${yOf(v) + 4}" class="tick" text-anchor="end">${fmtY.label(v)}</text>`);
+    }
+    DAYS.forEach((d, i) => {
+      if (d.endsWith("-01") || i === 0) out.push(`<text x="${ML + i * pw}" y="${H - 8}" class="tick">${+d.slice(5, 7)}月</text>`,
+        `<line x1="${ML + i * pw}" x2="${ML + i * pw}" y1="${MT}" y2="${H - MB + 4}" class="grid dim"/>`);
+    });
+    const pts = vals.map((v, i) => [ML + (i + .5) * pw, yOf(v)]);
+    const line = pts.map((q, i) => `${i ? "L" : "M"}${q[0].toFixed(1)},${q[1].toFixed(1)}`).join("");
+    out.push(`<path d="${line}L${pts[pts.length - 1][0].toFixed(1)},${yOf(0)}L${pts[0][0].toFixed(1)},${yOf(0)}Z" class="area"/>`);
+    out.push(`<path d="${line}" class="line"/>`);
+    out.push(`<text x="${W - MR}" y="${Math.max(yOf(max) - 6, 12)}" class="peak" text-anchor="end">${fmtEnd(max)}</text>`);
+    DAYS.forEach((d, i) => {
+      out.push(`<rect x="${ML + i * pw}" y="${MT}" width="${pw}" height="${H - MT - MB}" class="hit" data-d="${d}" data-v="${vals[i]}"/>`);
+    });
+    const svg = $(id);
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    svg.innerHTML = `<title>${title}</title><desc>${desc}</desc>${out.join("")}`;
+    svg.onmousemove = e => {
+      const h = e.target.closest("[data-d]"); if (!h) return hideTip();
+      showTip(e, `<b>${md(h.dataset.d)}（${wd(h.dataset.d)}）</b> 累積 ${fmtEnd(+h.dataset.v)}`);
+    };
+    svg.onmouseleave = hideTip;
+  }
+  function cumulativeCharts() {
+    const perC = {}, perR = {};
+    inc.forEach(x => {
+      if (x.date < START) return;
+      perC[x.date] = (perC[x.date] || 0) + 1;
+      if (typeof x.n === "number") perR[x.date] = (perR[x.date] || 0) + x.n;
+    });
+    const preC = inc.filter(x => x.date < START).length;
+    cumChart("cumCountSvg", perC, preC,
+      { step: m => Math.pow(10, Math.floor(Math.log10(m))) / 2, label: v => fmt(v) },
+      v => `${fmt(v)}件`, "累積の公表件数", "2026年6月10日以降、公表日ベースで累積した掲載事案数。");
+    cumChart("cumTotalSvg", perR, 0,
+      { step: m => (m >= 5e8 ? 2e8 : 1e8), label: v => v === 0 ? "0" : `${(v / 1e8).toFixed(v % 1e8 ? 1 : 0)}億` },
+      v => `${(v / 1e8).toFixed(2)}億件`, "累積の漏洩件数（延べ）", "件数が判明している事案の最大件数を公表日ベースで累積した延べ件数。同一人物の重複を含む。");
+  }
+
   // ---- 委託先ランキング ----
   function ranking() {
     const chains = (window.CHAINS || []).filter(c => c.members.length >= 2).sort((a, b) => b.members.length - a.members.length);
@@ -186,5 +238,5 @@
     document.querySelectorAll("#dailySvg .hit").forEach(r => r.classList.toggle("sel", r.dataset.d === selDate));
   });
 
-  kpis(); cumulative(); daily(); ranking(); composition();
+  kpis(); cumulative(); daily(); cumulativeCharts(); ranking(); composition();
 })();
