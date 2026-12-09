@@ -42,7 +42,7 @@ body{margin:0;background-color:var(--bg);background-image:radial-gradient(var(--
 .theme{position:fixed;top:12px;right:12px;z-index:20}
 
 /* ヒーロー */
-.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;align-items:stretch;padding:48px 0 16px}
+.hero{display:grid;grid-template-columns:1fr 1.4fr;gap:16px;align-items:stretch;padding:48px 0 16px}
 .kicker{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.14em;color:var(--accent);text-transform:uppercase}
 h1{font-size:clamp(28px,4.8vw,62px);font-weight:900;line-height:1.08;margin:10px 0 14px;letter-spacing:-.02em}
 h1 span{white-space:nowrap}
@@ -54,8 +54,12 @@ h1 .acc{color:var(--accent)}
 .big .num b{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:clamp(56px,9vw,104px);line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
 .big .num span{font-size:18px;font-weight:700}
 .big .num span span{font-weight:400;opacity:.65;font-size:14px}
+.bigrow{display:flex;gap:16px 36px;flex-wrap:wrap;position:relative;z-index:1}
+.bigcell{min-width:0}
+.bigcell .num{margin-top:6px}
+.bigcell .num b{font-size:clamp(46px,6.5vw,80px)}
 .big svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:70%;z-index:0}
-.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:0 0 16px}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:0 0 16px}
 .kpi{font:inherit;color:inherit;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow)}
 button.kpi{cursor:pointer}
 button.kpi:hover{border-color:var(--accent)}
@@ -207,9 +211,17 @@ footer summary{cursor:pointer;color:var(--ink)}
       <p class="lead">Claude Fable 5 リリース（2026/6/10）以降に公表された、日本の組織の情報漏洩・不正アクセス。出典は各項目に付けています。</p>
     </div>
     <div class="big">
-      <div class="lbl">掲載事案数 · 累積</div>
+      <div class="bigrow">
+        <div class="bigcell">
+          <div class="lbl">掲載事案数 · 累積</div>
+          <div class="num"><b id="heroNum"></b><span id="heroSub"></span></div>
+        </div>
+        <div class="bigcell">
+          <div class="lbl">漏洩件数 · 延べ（最大）</div>
+          <div class="num"><b id="heroTotal"></b><span id="heroTotalSub"></span></div>
+        </div>
+      </div>
       <svg id="cumSvg" preserveAspectRatio="none" aria-hidden="true"></svg>
-      <div class="num"><b id="heroNum"></b><span id="heroSub"></span></div>
     </div>
   </header>
 
@@ -491,7 +503,7 @@ footer summary{cursor:pointer;color:var(--ink)}
   render();
 })();
 </script>
-<script src="dash.js?v=20261209a"></script>
+<script src="dash.js?v=20261209b"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <script src="viz.js?v=20261031b"></script>
 <script>
