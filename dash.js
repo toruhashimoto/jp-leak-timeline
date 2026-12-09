@@ -57,9 +57,12 @@
     const viaVendor = inc.filter(x => x.cat !== "solo").length;
     const s = L.summarize(inc.map(x => x.t.daysToDisclose));
     const big = inc.filter(x => (x.n || 0) >= 1e6).length;
+    const knownN = inc.filter(x => typeof x.n === "number");
+    const totalN = knownN.reduce((a, x) => a + x.n, 0);
     $("heroNum").textContent = fmt(inc.length);
     $("heroSub").innerHTML = `件 <span>／ ${DAYS.length}日間</span>`;
     const tiles = [
+      [`${(totalN / 1e8).toFixed(2)}<small>億件</small>`, `漏洩件数 延べ（最大・${fmt(knownN.length)}事案分）`, null],
       [`+${fmt(last7)}`, "直近7日", "7d"],
       [fmt(thisMonth), `${+month.slice(5)}月`, month],
       [`${Math.round(viaVendor / inc.length * 100)}<small>%</small>`, "委託先経由", null],

@@ -55,7 +55,7 @@ h1 .acc{color:var(--accent)}
 .big .num span{font-size:18px;font-weight:700}
 .big .num span span{font-weight:400;opacity:.65;font-size:14px}
 .big svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:70%;z-index:0}
-.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:0 0 16px}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:0 0 16px}
 .kpi{font:inherit;color:inherit;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow)}
 button.kpi{cursor:pointer}
 button.kpi:hover{border-color:var(--accent)}
@@ -288,7 +288,7 @@ footer summary{cursor:pointer;color:var(--ink)}
     <details>
       <summary>日付・件数の扱い</summary>
       <p>「発生」「検知」「公表」の日付は、各組織の公式発表に明記された日付だけを使っています。記載がない・「上旬」など曖昧な場合は日数を計算しません。「検知」は異常の検知、不正アクセスの確認、漏洩の可能性の認識、委託先からの報告のうち最も早い日で、どれに当たるかを括弧内に示しています。設定不備などで情報が「閲覧可能な状態」になった日は、侵入とは意味が違うため「発生」とは区別し、日数計算の起点にしていません。タイムラインは公式の公表日（第1報）で並べています。初報が2026年6月10日より前で続報によって掲載した事案は続報の日付で並べ、「続報」と表示しています。公式の公表日が確認できない事案は報道まとめの日付で並べ、「報道ベース」と表示しています。</p>
-      <p>件数はセキュリティニュースのまとめ記事や報道をもとにした初報ベースの値です。続報で訂正されることがあります。正確な情報は各組織の一次発表を確認してください。掲載は網羅的ではありません。東京都小平市は委託先の名前が公式発表にないため、委託先・連鎖の図に含めていません。</p>
+      <p>件数はセキュリティニュースのまとめ記事や報道をもとにした初報ベースの値です。続報で訂正されることがあります。トップの「漏洩件数 延べ」は、件数が判明している事案について、各事案の最大件数を単純に合計した延べ件数です。同一の人が複数のサービスで重複して数えられるため、人数ではありません。件数不明の事案は含んでいません。正確な情報は各組織の一次発表を確認してください。掲載は網羅的ではありません。東京都小平市は委託先の名前が公式発表にないため、委託先・連鎖の図に含めていません。</p>
     </details>
     <p>最終更新: <span id="updated"></span> ／ データは <code>data.js</code> で管理しています。</p>
   </footer>
@@ -491,7 +491,7 @@ footer summary{cursor:pointer;color:var(--ink)}
   render();
 })();
 </script>
-<script src="dash.js?v=20261031b"></script>
+<script src="dash.js?v=20261209a"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <script src="viz.js?v=20261031b"></script>
 <script>
