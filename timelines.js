@@ -10889,6 +10889,24 @@
       causes: [], causeText: null,
       certainty: "confirmed",
       dataNote: "漏えいを確認したのは利用履歴で、担当者2,930名の個人情報は漏えいした可能性がある情報として公表されています。"
+    },
+    "学研ホールディングス（Gakken ID）": {
+      officialUrl: "https://www.gakken.co.jp/ja/news/20269370289940480.html",
+      events: [
+        E("leak_confirmed", "2026-12-09", "お客様の個人情報の一部が外部へ漏えいしたことが、2026年12月9日（水）に判明いたしました", "@"),
+        E("disclosed", "2026-12-10", "Gakken IDへの不正アクセスおよび関連サービスの停止に関するお知らせとお詫び（第1報） 2026年12月10日", "@")
+      ],
+      causes: ["vuln"], causeText: "第三者がシステム上の脆弱性を突いた不正アクセス",
+      certainty: "confirmed"
+    },
+    "ジュピターショップチャンネル": {
+      officialUrl: "https://www.shopch.jp/pc/cmn/a/info/notice261210",
+      events: [
+        E("incident", "2026-12-05", "当社システムにおいて、2026年12月5日から同月7日にかけて、外部の第三者による不正アクセスが確認されました", "@"),
+        E("disclosed", "2026-12-10", "当社システムへの不正アクセスに関するお詫びとお知らせ 2026年12月10日", "@")
+      ],
+      causes: [], causeText: null,
+      dataNote: "漏えいした可能性がある個人情報（氏名・生年月日50,770件）と、漏えいを確認した個人情報（延べ641件）が分けて公表されています。"
     }
   };
 
