@@ -10907,6 +10907,95 @@
       ],
       causes: [], causeText: null,
       dataNote: "漏えいした可能性がある個人情報（氏名・生年月日50,770件）と、漏えいを確認した個人情報（延べ641件）が分けて公表されています。"
+    },
+    "パルミー（お絵かき講座パルミー）": {
+      officialUrl: "https://www.palmie.jp/subscription_informations/586",
+      events: [
+        E("incident", "2026-12-03", "2026年12月3日(木) 20:16～20:30にかけて「お絵かき講座パルミー」サービスに対して、第三者による不正アクセスが発生いたしました", "@"),
+        E("disclosed", "2026-12-11", "不正アクセスによる個人情報漏えいのおそれについてのお詫びとお知らせ 2026年12月11日", "@")
+      ],
+      causes: [], causeText: null,
+      certainty: "possible"
+    },
+    "はてな（はてなブログ）": {
+      officialUrl: "https://hatena-announce.hatenastaff.com/entry/2026/12/11/163000",
+      events: [
+        E("incident", "2026-12-06", "12月6日23時33分ごろ：第三者による不正アクセスが開始（当社の記録で確認できる最初のもの）", "@"),
+        E("anomaly", "2026-12-07", "12月7日21時ごろ：エラー監視で不審な操作を検知し、対応を開始", "@"),
+        E("disclosed", "2026-12-11", "「はてなブログ」の脆弱性を悪用した不正アクセスによる、当社サービスにおける情報漏えいおよびアカウントの不正利用に関するお詫びとご報告 2026年12月11日", "@")
+      ],
+      causes: ["vuln"], causeText: "「はてなブログ」の一部機能（外部URLの内容を取得する機能）に脆弱性があり、これを悪用した第三者からの不正アクセス",
+      certainty: "confirmed"
+    },
+    "バリュエンスジャパン（ALLU）": {
+      officialUrl: "https://www.valuence.inc/news/2026/12/11/allu-customer-information-notice/",
+      events: [
+        E("exposure", "2026-12-08", "2026年12月8日および9日、当社が運営する「ALLU」の店舗から、お客さま8名へ当社が業務上使用するメッセージアプリでご案内をお送りした際、お客さま情報を記載したリストのURLを誤って送信いたしました", "@"),
+        E("disclosed", "2026-12-11", "【お詫び】お客さま情報の取り扱いに関するお詫びとお知らせ 2026.12.11", "@")
+      ],
+      causes: ["human", "config"], causeText: "お客さま情報を記載したリストが社外から閲覧できる設定となっていたこと、およびお客さまへの送信時における確認・管理が不十分であったこと",
+      certainty: "possible"
+    },
+    "イード（レスポンス・Media Innovation）": {
+      officialUrl: "https://s.response.jp/pages/info/notice.html",
+      events: [
+        E("anomaly", "2026-11-27", "2026年11月27日、当社システムで異常を検知し、調査の結果、第三者が当社の業務システムの脆弱性を悪用し、会員情報の一部を取得したことが判明しました", "@"),
+        E("disclosed", "2026-12-11", "「レスポンス」および「Media Innovation」の会員情報の漏洩に関するお詫びとお知らせ 2026年12月11日", "@")
+      ],
+      causes: ["vuln"], causeText: "第三者が当社の業務システムの脆弱性を悪用し",
+      certainty: "confirmed"
+    },
+    "NTTPCコミュニケーションズ（WebARENA SuiteX / SuiteS）": {
+      officialUrl: "https://www.nttpc.co.jp/press/important/2026/12/202612111000.html",
+      events: [
+        E("exposure", null, "本来外部に公開されるべきではないログが、外部から閲覧可能な状態にあった（閲覧可能だった期間は公式発表に明記されていない）", "@"),
+        E("anomaly", "2026-11-25", "2026年11月25日（水）、本来外部に公開されるべきではないログが、外部から閲覧可能な状態にあったことを確認し、同日、当該契約管理画面を緊急停止しました", "@"),
+        E("disclosed", "2026-12-11", "「WebARENA SuiteX / SuiteS」お客さま情報の漏えいの可能性に関するお詫びとご報告 2026年12月11日", "@")
+      ],
+      causes: ["config"], causeText: null,
+      certainty: "possible"
+    },
+    "雨風太陽（ポケットマルシェ・システムへの不正アクセス）": {
+      officialUrl: "https://www.release.tdnet.info/inbs/140120261211595230.pdf",
+      events: [
+        E("anomaly", "2026-12-10", "2026年12月10日、当社が運営する「ポケットマルシェ」に関連するシステムにおいて、第三者による不正アクセスを検知いたしました", "@"),
+        E("disclosed", "2026-12-11", "当社サービスへの不正アクセスに関するお知らせ 2026年12月11日", "@"),
+        E("leak_confirmed", "2026-12-11", "同日の第2報で、生産者752名と消費者944名の計1,696名の情報の漏えいを確認したと公表（公式発表ベースのまとめによる）", "https://skikkh.github.io/jp-security-announcement/breaches.html")
+      ],
+      causes: [], causeText: null,
+      certainty: "confirmed",
+      dataNote: "2026年11月公表のプレイド「KARTE」経由の事案とは別件です。"
+    },
+    "LEGOLAND Japan（チケット購入者／accesso経由）": {
+      officialUrl: "https://www.legoland.jp/en/operation/latest-news/news-release/news20261211/",
+      events: [
+        E("incident", "2026-11-22", "an unauthorized third party had gained access to certain guest information held on the ticketing platform used by our company, which is operated by accesso, between November 22 and November 30, 2026", "@"),
+        E("vendor_notified", "2026-12-03", "On Thursday, December 3, 2026, we were informed that an unauthorized third party had gained access", "@"),
+        E("disclosed", "2026-12-11", "Notice Regarding Unauthorized Access to Ticket Purchasers' Personal Information (Friday December 11th 2026)", "@")
+      ],
+      causes: ["vendor"], causeText: null,
+      certainty: "possible"
+    },
+    "万平ホテル（アクティバリューズ提供のフォームサービス経由）": {
+      officialUrl: "https://www.mampei.co.jp/news/1650/",
+      events: [
+        E("incident", "2026-12-05", "2026年12月5日、株式会社アクティバリューズが提供する当サービスにおいて、第三者による不正アクセスが確認されました", "@"),
+        E("leak_possible", "2026-12-05", "2026年12月5日午前7時35分頃から9時19分頃にかけて、第三者による不正アクセスが行われたとのことです。これにより、2026年6月12日から12月4日までの間に当サービスのフォームをご利用いただいたお客様の申込情報の一部が、第三者に閲覧された可能性があります", "@"),
+        E("disclosed", "2026-12-12", "外部システムへの不正アクセスに伴う個人情報流出のおそれに関するお詫びとお知らせ 2026年12月12日", "@")
+      ],
+      causes: ["config"], causeText: "お客様のお申し込み内容を表示する機能の一部に、正当な利用者以外からのアクセスを制限するプログラムの不備があり",
+      certainty: "possible"
+    },
+    "オリエンタルランドほか2社（東京ディズニーリゾート／eventos経由）": {
+      officialUrl: "https://www.olc.co.jp/ja/news/news_olc/20261212_1/main/0/link/20261212.pdf",
+      events: [
+        E("incident", "2026-12-08", "2026年12月8日から9日にかけて、第三者が外部サービス「eventos」のシステム管理者権限を不正に取得し、管理画面上のデータを閲覧・取得した可能性がある（公式発表PDFの記載による）", "@"),
+        E("vendor_notified", "2026-12-10", "2026年12月10日午後、bravesoft社からの通知により判明（公式発表PDFの記載による）", "@"),
+        E("disclosed", "2026-12-12", "外部委託先のサービスへの不正アクセスによる個人情報漏えいの可能性に関するお詫びとお知らせ 2026年12月12日", "@")
+      ],
+      causes: ["vendor"], causeText: null,
+      certainty: "possible",
+      dataNote: "漏えいした情報項目・件数は公表時点で未公表で、判明次第改めて知らせるとされています。2026年12月11日0時以降、「eventos」を利用したサービスは全て停止されています。"
     }
   };
 
