@@ -10996,6 +10996,19 @@
       causes: ["vendor"], causeText: null,
       certainty: "possible",
       dataNote: "漏えいした情報項目・件数は公表時点で未公表で、判明次第改めて知らせるとされています。2026年12月11日0時以降、「eventos」を利用したサービスは全て停止されています。"
+    },
+    "カルティブ（river・企ふるオンライン）": {
+      officialUrl: "https://cultive.co.jp/archives/12917",
+      events: [
+        E("incident", "2026-12-12", "2026年12月12日 07時21分 第三者による不正アクセスの開始（事後のログ調査により確認）", "https://cultive.co.jp/archives/12926"),
+        E("anomaly", "2026-12-12", "2026年12月12日 13時44分頃 システム監視により異常を検知", "https://cultive.co.jp/archives/12926"),
+        E("access_confirmed", "2026-12-12", "2026年12月12日 14時36分 システム委託先が不正アクセスを確認", "https://cultive.co.jp/archives/12926"),
+        E("disclosed", "2026-12-12", "2026年12月12日 21時30分 株式会社カルティブ公式ウェブサイトにて、本件に関するお知らせとお詫び（第一報）を掲載", "https://cultive.co.jp/archives/12926"),
+        E("update", "2026-12-13", "不正アクセスによる個人情報漏えいに関するお知らせとお詫び（第二報） 2026年12月13日", "https://cultive.co.jp/archives/12926")
+      ],
+      causes: [], causeText: null,
+      certainty: "confirmed",
+      dataNote: "第一報は2026年12月12日公表。第二報（2026年12月13日）で件数の詳細と、パスワードハッシュ・自治体の寄付金振込先口座情報等が取得された情報に含まれていたことが新たに示されました。"
     }
   };
 
