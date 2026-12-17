@@ -11145,6 +11145,83 @@
       causes: ["vuln"], causeText: "第三者が「KARTE」サーバーの脆弱性を悪用し、システムおよびデータベースへの接続用認証情報を窃取した",
       certainty: "confirmed",
       dataNote: "漏えい対象者の確定データの受領日（2026年12月14日）は vendor_notified の原文に含め、独立したイベントとしては記録していません。"
+    },
+    "ユニチカ": {
+      officialUrl: "https://www.unitika.co.jp/news/company/post_321.html",
+      events: [
+        E("anomaly", "2026-10-29", "当社は、2026年10月29日、ユニWebシステムに対する第三者による不正アクセスを認識し、被害拡大防止のため、当該システムを停止いたしました", "@"),
+        E("disclosed", "2026-11-06", "2026年11月6日に公表いたしました、当社の資材購入（購買）に係る業務システム（以下「ユニWebシステム」）に対する第三者による不正アクセスについて", "@"),
+        E("leak_confirmed", "2026-12-17", "その結果、ユニWebシステムに保存されていた一部の個人情報の漏えいを確認、その他の個人情報に対しても漏えいのおそれがある事が確認されました", "@")
+      ],
+      causes: ["credential"], causeText: "第三者によりIDおよびパスワードが不正に使用され、ログイン操作が行われていたことを確認しています",
+      certainty: "confirmed",
+      dataNote: "第一報（2026年11月6日）の時点では漏えいの有無が未確認だったため未掲載で、2026年12月17日の公表で漏えいが確認されたため今回追加しています。公表イベントは2026年12月17日の発表本文の日付によります。"
+    },
+    "エン株式会社（開発環境）": {
+      officialUrl: "https://corp.en-japan.com/newsrelease/2026/46720.html",
+      events: [
+        E("access_confirmed", "2026-12-07", "2026年12月7日（月）、当社の開発環境に対し外部から不正アクセスを受けたことを確認いたしました", "@"),
+        E("disclosed", "2026-12-17", "当社開発環境への不正アクセス発生に関するお詫びとご報告 2026年12月17日", "@")
+      ],
+      causes: [], causeText: null,
+      certainty: "possible",
+      dataNote: "漏えいの可能性が判明した日は公式発表に日付まで明記されていないため、イベントとして記録していません。"
+    },
+    "ビザスク": {
+      officialUrl: "https://corp.visasq.co.jp/archives/20970",
+      events: [
+        E("access_confirmed", "2026-12-16", "2026年12月16日、本サービスに対する第三者による不正なアクセスを確認いたしました", "@"),
+        E("disclosed", "2026-12-17", "当社グループサービスへの不正アクセスに関するお知らせとお詫び（第一報） 2026年12月17日", "@")
+      ],
+      causes: [], causeText: null,
+      certainty: "confirmed"
+    },
+    "SBIネオバンキングシステム": {
+      officialUrl: "https://www.sbineobanking.co.jp/news/20261217",
+      events: [
+        E("anomaly", "2026-12-16", "当社では、12月16日に開発管理システムに対する不正アクセスを検知し、一部ご利用者様の個人情報を含む情報漏えいが確認されたことから", "@"),
+        E("disclosed", "2026-12-17", "当社が金融機関向けに提供しているシステムへの不正アクセスによるお客さま情報の漏えいについて 2026.12.17", "@")
+      ],
+      causes: ["vuln"], causeText: "プログラムの修正適用が完了していない金融機関様において、当該脆弱性を利用した不正アクセスが行われる事態となりました",
+      certainty: "confirmed"
+    },
+    "愛媛銀行（SBIネオバンキングシステム経由）": {
+      officialUrl: "https://www.himegin.co.jp/new_csr/pdf/20261217_1.pdf",
+      events: [
+        E("disclosed", "2026-12-17", "提携先（SBI ネオバンキングシステム株式会社）に対する不正アクセスによるお客さま情報の漏えいについて 2026年12月17日", "@")
+      ],
+      causes: ["vendor"], causeText: null,
+      certainty: "confirmed",
+      dataNote: "提携先から報告を受けた日は公式発表に明記されていないため、公表以外のイベントは記録していません。"
+    },
+    "宮崎銀行（みやぎんアプリ／SBIネオバンキングシステム経由）": {
+      officialUrl: "https://www.miyagin.co.jp/cms-hjeg2ccyg8jy/wp-content/uploads/2026/12/20261217.pdf",
+      events: [
+        E("disclosed", "2026-12-17", "提携先(SBIネオバンキングシステム株式会社)に対する不正アクセスによるお客さま情報の漏えいについて 2026年12月17日", "@")
+      ],
+      causes: ["vendor"], causeText: null,
+      certainty: "confirmed",
+      dataNote: "提携先から報告を受けた日は公式発表に明記されていないため、公表以外のイベントは記録していません。"
+    },
+    "東京電力パワーグリッド（M-Talk／アルファコム経由）": {
+      officialUrl: "https://www.tepco.co.jp/pg/company/press-information/press/2026/pdf/26x6101.pdf",
+      events: [
+        E("vendor_notified", "2026-12-02", "2026年12月2日8時30分頃、サービス提供元であるアルファコム株式会社より、同サービス基盤への不正アクセスの検知に関する報告を受けました", "@"),
+        E("leak_possible", "2026-12-16", "2026年12月16日、同社より、一部のお客さまの個人情報が漏えいした可能性が確認されたことについて報告を受けました", "@"),
+        E("disclosed", "2026-12-17", "外部チャットサービスへの不正アクセスによるお客さま情報の漏えいの可能性に関するお詫び 2026年12月17日", "@")
+      ],
+      causes: ["vendor"], causeText: null,
+      certainty: "possible"
+    },
+    "ソニー銀行": {
+      officialUrl: "https://sonybank.jp/info/2026/1217-02.html",
+      events: [
+        E("anomaly", "2026-12-15", "2026年12月15日（火）に当社ウェブサイトにて一部異常を検知し、調査を開始。その後、外部からの不正アクセスであることを特定しました", "@"),
+        E("disclosed", "2026-12-17", "当社ウェブサイトの一部アプリケーションへの不正アクセスによるお客さま情報の漏えいについて 2026年12月17日", "@")
+      ],
+      causes: [], causeText: null,
+      certainty: "confirmed",
+      dataNote: "漏えいが判明した日は公式発表に日付まで明記されていないため、イベントとして記録していません。"
     }
   };
 
