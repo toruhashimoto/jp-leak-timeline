@@ -11222,6 +11222,46 @@
       causes: [], causeText: null,
       certainty: "confirmed",
       dataNote: "漏えいが判明した日は公式発表に日付まで明記されていないため、イベントとして記録していません。"
+    },
+    "介護労働安定センター（リザエン経由）": {
+      officialUrl: "https://www.kaigo-center.or.jp/content/files/honbu/2026_fusei_access.pdf",
+      events: [
+        E("incident", "2026-12-13", "その後の調査により、2026 年 12 月 13 日未明から第三者による不正アクセスが行われ、一部の申込者情報等が外部に不正に取得されていたことが確認されました", "@"),
+        E("anomaly", "2026-12-14", "2026 年 12 月 14 日、申込システムにおいて不審なアクセスを確認したことから、システム管理の委託先へ調査を依頼するとともに、被害拡大防止のため同日中に当該予約システムを一時停止（非公開化）いたしました", "@"),
+        E("disclosed", "2026-12-18", "各種セミナー等の申込システムへの不正アクセスによる個人情報漏えいについて 2026 年 12 月 18 日", "@")
+      ],
+      causes: [], causeText: null,
+      certainty: "confirmed"
+    },
+    "KDDI（KDDI SUMMIT／eventos経由）": {
+      officialUrl: "https://www.kddi.com/important-news/20261217",
+      events: [
+        E("incident", "2026-12-08", "2026年12月8日から9日にかけて、bravesoft社の運営する「eventos」の管理画面に第三者による不正ログインがあり", "@"),
+        E("leak_confirmed", "2026-12-11", "本件不正アクセスにより、「eventos」に保存していた本イベント参加者の個人情報が外部に漏えいしたことを、2026年12月11日に確認しました", "@"),
+        E("vendor_notified", "2026-12-11", "当社は2026年12月11日に委託先を通じて、bravesoft社から本件不正アクセスに関する通知を受領しました", "@"),
+        E("disclosed", "2026-12-18", "当社委託先bravesoft社への不正アクセスによる個人情報の漏えいに関するお詫びとお知らせ 2026年12月18日", "@")
+      ],
+      causes: ["vendor"], causeText: null,
+      certainty: "confirmed"
+    },
+    "弥生（弥生経費 Next・委託先Miletos経由）": {
+      officialUrl: "https://www.yayoi-kk.co.jp/news/detail.20261218-2/",
+      events: [
+        E("incident", "2026-12-11", "12月11日～13日：Miletos社の環境および当社サービスへの不正アクセスが発生", "@"),
+        E("disclosed", "2026-12-18", "「弥生経費 Next」への不正アクセスおよび当社サービスへの影響に関するお詫びとお知らせ（第一報） 2026年12月18日", "@")
+      ],
+      causes: ["vendor"], causeText: null,
+      certainty: "possible",
+      dataNote: "不正アクセスの期間は公式発表で「12月11日～13日」とされているため、開始日を発生日として記録しています。"
+    },
+    "JPX総研（J-Quants DataCube）": {
+      officialUrl: "https://www.jpx.co.jp/corporate/news/news-releases/0060/20261218-01.html",
+      events: [
+        E("access_confirmed", "2026-12-17", "支払い情報を照会する機能に対し、2回の不正アクセスが行われた記録を2026年12月17日（木）に確認しました", "@"),
+        E("disclosed", "2026-12-18", "J-Quants DataCubeの決済サービスにおける不正アクセスについて 2026/12/18", "@")
+      ],
+      causes: ["credential"], causeText: "当社が管理する決済サービス用のAPIキーが第三者に不正に利用され",
+      certainty: "possible"
     }
   };
 
