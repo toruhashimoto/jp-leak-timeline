@@ -11262,6 +11262,25 @@
       ],
       causes: ["credential"], causeText: "当社が管理する決済サービス用のAPIキーが第三者に不正に利用され",
       certainty: "possible"
+    },
+    "岐阜県（ぎふの消防団ポータルサイト／アローズネクスト経由）": {
+      officialUrl: "https://www.pref.gifu.lg.jp/site/pressrelease/532986.html",
+      events: [
+        E("vendor_notified", "2026-12-18", "令和8年12月18日、保守運用業者（株）アローズネクストから、外部から不正アクセスがあり直ちにサイトを停止した旨の報告があった", "@"),
+        E("leak_possible", "2026-12-19", "調査の結果、応援事業所検索サイト内で管理する登録事業者のメールアドレスが漏えいした可能性があることが判明した", "@"),
+        E("disclosed", "2026-12-19", "ぎふの消防団ポータルサイトへの不正アクセスに伴うデータの漏えいの可能性について 2026年12月19日更新", "@")
+      ],
+      causes: ["vendor"], causeText: null,
+      certainty: "possible"
+    },
+    "岐阜市（放課後児童クラブ／Gakken ID経由）": {
+      officialUrl: "https://www.city.gifu.lg.jp/kosodate/gakkou/1003895/1012500/1003612/1042966.html",
+      events: [
+        E("disclosed", "2026-12-19", "放課後児童クラブにおける不正アクセスに関する注意喚起 令和8年12月19日更新", "@")
+      ],
+      causes: ["vendor"], causeText: null,
+      certainty: "possible",
+      dataNote: "公式発表には不正アクセスの発生日・発覚日と、漏えいの可能性がある情報の項目・件数の記載がないため、公表日のイベントのみを記録しています。"
     }
   };
 
