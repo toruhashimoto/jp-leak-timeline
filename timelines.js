@@ -11498,6 +11498,92 @@
       ],
       causes: [], causeText: null,
       certainty: "possible"
+    },
+    "藤田医科大学": {
+      officialUrl: "https://www.fujita-hu.ac.jp/admission/vsfo8q000002ngnr.html",
+      events: [
+        E("incident", "2026-12-13", "2026年12月13日に本学の情報システムに対する不正アクセスが行われ", "@"),
+        E("anomaly", "2026-12-14", "翌14日、研究関連データを管理するREDCapシステムにおいて第三者による不正な操作が判明いたしました", "@"),
+        E("disclosed", "2026-12-24", "不正アクセスによる個人情報漏えいに関するお詫びとご報告（第１報） 2026年12月24日", "@")
+      ],
+      causes: [], causeText: null,
+      certainty: "confirmed",
+      dataNote: "漏えいが確認された対象者（約43,000人）と、漏えいのおそれのある対象者（約20,000人ほか）が併せて公表されています。12月17日公表の学務情報システムの事案との関連は調査中です。"
+    },
+    "ANA X（ANAトラベラーズ海外ツアー）": {
+      officialUrl: "https://www.ana.co.jp/ja/jp/special-notice/001658.html?p1=top&p2=ja&p3=global",
+      events: [
+        E("disclosed", "2026-12-24", "（お詫び）ANAトラベラーズ海外ツアーシステムへの不正アクセスに伴うお客様情報の漏えいについて 2026年12月24日 ANA X株式会社", "@")
+      ],
+      causes: [], causeText: null,
+      certainty: "confirmed",
+      dataNote: "公式発表には不正アクセスの発生日・検知日の記載がないため、公表日のイベントのみを記録しています（サービスの一時停止は2026年12月8日1時30分よりと記載されていますが、事象の日付ではないためイベントにはしていません）。"
+    },
+    "インフォマート（F-Portal）": {
+      officialUrl: "https://corp.infomart.co.jp/news/20261224_6234/",
+      events: [
+        E("incident", "2026-12-17", "2026年12月17日（木）夕方から緊急停止をする12月18日（金）14時34分まで、外部の第三者による不正アクセスが発生し", "@"),
+        E("anomaly", "2026-12-17", "不正アクセスの試行を自動監視で検知し、アクセス元の遮断を開始", "@"),
+        E("disclosed", "2026-12-24", "当社サービス「F-Portal」への不正アクセスに伴う情報流出に関するお知らせとお詫び", "@")
+      ],
+      causes: [], causeText: "当社のアプリケーションに対する不正な解析行為を起点として、外部の第三者による認証機能の悪用およびシステム（API）への不正アクセスが行われたことが原因とみられます",
+      certainty: "confirmed"
+    },
+    "中部電力（TalentX「MyTalent CRM」経由）": {
+      officialUrl: "https://www.chuden.co.jp/publicity/press/1218896_3273.html",
+      events: [
+        E("access_confirmed", "2026-12-20", "2026年12月20日、TalentXが提供する採用候補者管理システム「MyTalent CRM」が第三者による不正アクセスを受けたことが確認されました", "@"),
+        E("vendor_notified", "2026-12-24", "2026年12月24日、TalentXの調査において、当社の応募者情報が漏えいしたとの報告を受けました", "@"),
+        E("disclosed", "2026-12-24", "当社委託先の採用候補者管理システム「MyTalent CRM」への不正アクセスによる応募者情報の漏えいについて 2026年12月24日", "@")
+      ],
+      causes: ["vendor"], causeText: null,
+      certainty: "confirmed"
+    },
+    "大丸松坂屋百貨店（大丸松坂屋ID・12月の不正アクセス）": {
+      officialUrl: "https://www.daimaru-matsuzakaya.com/notice/2026/12/id.html",
+      events: [
+        E("disclosed", "2026-12-24", "【重要】大丸松坂屋IDへの不正アクセスに関するお詫びとサービス再開のお知らせ＜2026年12月24日修正＞ 2026年12月24日", "@")
+      ],
+      causes: [], causeText: null,
+      certainty: "possible",
+      dataNote: "大丸松坂屋百貨店の公式ページは2026年12月24日修正のお知らせで、不正アクセスの期間（12月16日夜から17日）は親会社J.フロント リテイリングの公表に基づく公式発表ベースのまとめによるため、公表日のイベントのみを記録しています。"
+    },
+    "競輪公式投票CTC（車両情報システム）": {
+      officialUrl: "https://ctc.gr.jp/news/detail.php?id=403",
+      events: [
+        E("disclosed", "2026-12-24", "12月24日の開催順延および車両情報システムサーバーへの不正アクセスによる情報漏洩の可能性に関するお知らせについて 2026/12/24", "@")
+      ],
+      causes: [], causeText: null,
+      certainty: "possible",
+      dataNote: "公式発表には不正アクセスの発生日・検知日の記載がないため、公表日のイベントのみを記録しています。"
+    },
+    "オートバックスセブン（オートバックスアプリ）": {
+      officialUrl: "https://www.autobacs.co.jp/ja/information/info-20261224.html",
+      events: [
+        E("access_confirmed", "2026-12-15", "2026年12月15日、本システムに対し、第三者による不正なアクセスが行われていることを確認し", "@"),
+        E("disclosed", "2026-12-24", "オートバックス公式アプリへの不正アクセスによる個人情報漏えいの可能性に関するお詫びとお知らせ", "@")
+      ],
+      causes: [], causeText: "第三者が本システムにおいて、会員情報にアクセスするためのAPI（システム間で情報を連携する仕組み）を不正に利用し",
+      certainty: "possible"
+    },
+    "多久市（ふるさと納税返礼品配送／佐川急便経由）": {
+      officialUrl: "https://www.city.taku.lg.jp/soshiki/14/38185.html",
+      events: [
+        E("disclosed", "2026-12-24", "【ふるさと納税】佐川急便株式会社に対する不正アクセスに伴う個人情報の漏えいのおそれについて 更新日：2026年12月24日更新", "@")
+      ],
+      causes: ["vendor"], causeText: null,
+      certainty: "possible",
+      dataNote: "公式ページの更新日（2026年12月24日）を公表日として扱っています。"
+    },
+    "Jストリーム（Webinar Stream）": {
+      officialUrl: "https://www.stream.co.jp/news/news-77385/",
+      events: [
+        E("incident", "2026-12-21", "同月21日夕刻より不正アクセスが開始され、当該サービスのシステムに保存されていた情報が外部に送信されていたことが判明いたしました", "@"),
+        E("anomaly", "2026-12-22", "2026年12月22日、当社サービスを利用するお客様からのご連絡により、当該サービスにおける不審な事象を認識し、直ちに調査を開始いたしました", "@"),
+        E("disclosed", "2026-12-24", "当社サービスへの不正アクセスによる情報漏洩に関するお知らせとお詫び 2026.12.24", "@")
+      ],
+      causes: [], causeText: null,
+      certainty: "confirmed"
     }
 
   };
