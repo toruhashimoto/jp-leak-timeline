@@ -11584,6 +11584,145 @@
       ],
       causes: [], causeText: null,
       certainty: "confirmed"
+    },
+"フジッコ（通信販売サイト）": {
+      officialUrl: "https://www.fujicco.co.jp/upload/pr_261225.pdf",
+      events: [
+        E("incident", "2026-12-20", "2026年12月20日に、不正なファイルを経由して、お客様の情報を管理するデータベースが操作されました", "@"),
+        E("disclosed", "2026-12-25", "当社通信販売サイトへの不正アクセスによる個人情報の漏えいに関するお知らせとお詫び 2026年12月25日", "@")
+      ],
+      causes: [], causeText: null,
+      certainty: "confirmed"
+    },
+    "USAEL（旅行会社向けシステム「TRIPHOO」）": {
+      officialUrl: "https://www.usael.co.jp/news/incident-202612/",
+      events: [
+        E("incident", "2026-12-02", "2026年12月2日 不審な操作の最初の痕跡（後日のログ調査により判明）", "@"),
+        E("anomaly", "2026-12-06", "2026年12月6日23時頃、当社が運用するTRIPHOOのサーバーにおいて、第三者による不正アクセスを検知いたしました", "@"),
+        E("disclosed", "2026-12-25", "当社システムへの不正アクセスによる個人情報の漏えいのおそれに関するお詫びとお知らせ 2026年12月25日", "@")
+      ],
+      causes: ["vuln"], causeText: "TRIPHOOのプログラムに存在した脆弱性を利用した、第三者による不正アクセスが原因です",
+      certainty: "possible"
+    },
+    "チューリッヒ生命保険（マイページ／Z-Navi）": {
+      officialUrl: "https://www.zurichlife.co.jp/aboutus/pressrelease/2026/20261225",
+      events: [
+        E("anomaly", "2026-12-22", "2026年12月22日（火）、第三者によってお客さま向けサイト「マイページ/Z-Life」および代理店向けサイト「Z-Navi」への不正アクセスを検知しました", "@"),
+        E("disclosed", "2026-12-25", "【第一報】当社システムへの不正アクセスに伴うお客さま情報の漏えいに関するお詫びとお知らせ", "@")
+      ],
+      causes: [], causeText: null,
+      certainty: "confirmed"
+    },
+    "住友生命保険（Vitalityコイン専用サイト／開発・保守委託先経由）": {
+      officialUrl: "https://www.sumitomolife.co.jp/news/detail/newsrelease_261225.html",
+      events: [
+        E("access_confirmed", "2026-12-20", "2026年12月20日、Vitalityコイン専用サイトへのログイン認証機能において不正アクセスが確認されました", "@"),
+        E("disclosed", "2026-12-25", "委託先システムへの不正アクセスによるお客さま情報漏えいに関するお詫びとお知らせ 2026年12月25日", "@")
+      ],
+      causes: ["vendor"], causeText: null,
+      certainty: "confirmed"
+    },
+    "明治安田生命保険（経費精算／委託先Miletos経由）": {
+      officialUrl: "https://www.meijiyasuda.co.jp/profile/news/release/2026/pdf/20261225_02.pdf",
+      events: [
+        E("vendor_notified", "2026-12-18", "2026年12月18日、委託先において、システムへの第三者による不正アクセスが発生し、当社が保有する情報の漏えいが確認されたとの報告がありました", "@"),
+        E("disclosed", "2026-12-25", "当社の業務委託先への不正アクセスによる情報の漏えいについて 2026年12月25日", "@")
+      ],
+      causes: ["vendor"], causeText: null,
+      certainty: "confirmed"
+    },
+    "中国電力（発電者マイページ／サービス提供会社経由）": {
+      officialUrl: "https://www.energia.co.jp/assets/info/2026/info20261225.pdf",
+      events: [
+        E("disclosed", "2026-12-25", "「発電者マイページ」のサービス提供会社に対する不正アクセスに伴う個人情報流出の可能性について 2026年12月25日", "@")
+      ],
+      causes: ["vendor"], causeText: null,
+      certainty: "possible",
+      dataNote: "公式発表には不正アクセスの発生日・検知日の記載がないため、公表日のイベントのみを記録しています。"
+    },
+    "サッポロビール（キャンペーン／委託先アルファ経由）": {
+      officialUrl: "https://www.sapporobreweries.com/notice/detail/20261225000030.html",
+      events: [
+        E("anomaly", "2026-12-16", "2026年12月16日（水）アルファ社が管理するキャンペーンシステムへの不正アクセスが判明しました", "@"),
+        E("vendor_notified", "2026-12-23", "12月23日（水）当社キャンペーンの応募者情報の流出が確認された旨の報告を受けました", "@"),
+        E("disclosed", "2026-12-25", "キャンペーン業務委託先への不正アクセスによるお客様の個人情報漏えいに関するお詫びとお知らせ 2026年12月25日", "@")
+      ],
+      causes: ["vendor"], causeText: null,
+      certainty: "confirmed"
+    },
+    "シャープ（COCORO STORE／佐川急便経由）": {
+      officialUrl: "https://corporate.jp.sharp/info/notices/261225-a.html",
+      events: [
+        E("vendor_notified", "2026-12-21", "12月21日、当社は物流業務委託先であるSJL社を通じて、当社の商品配送に関するお客様情報が本件の対象に含まれる旨の連絡を受けました", "@"),
+        E("disclosed", "2026-12-25", "佐川急便「お荷物問い合わせサービス」への不正アクセスに伴うお客様情報流出の可能性に関するお詫びとお知らせ 2026年12月25日", "@")
+      ],
+      causes: ["vendor"], causeText: null,
+      certainty: "possible"
+    },
+    "埼玉県（統計調査員への調査用物品の配送／佐川急便経由）": {
+      officialUrl: "https://www.pref.saitama.lg.jp/a0206/news/page/news2026122503.html",
+      events: [
+        E("vendor_notified", "2026-12-21", "12月21日、同社から、同社が運営する「お荷物問い合わせサービス」に第三者からの不正アクセスがあり、県が発送を依頼した荷物に関して個人情報が流出した可能性があるとの報告がありました", "@"),
+        E("disclosed", "2026-12-25", "佐川急便株式会社で発生した不正アクセスに伴う個人情報流出の可能性について 2026年12月25日", "@")
+      ],
+      causes: ["vendor"], causeText: null,
+      certainty: "possible"
+    },
+    "九州電力送配電（見守り端末Qottaby／佐川急便経由）": {
+      officialUrl: "https://www.qottaby.jp/category/202612250600/",
+      events: [
+        E("vendor_notified", "2026-12-22", "2026年12月22日に、当社の委託先より、当社が委託した業務に係るお客さまの情報が本件の対象に含まれるとの報告がございました", "@"),
+        E("disclosed", "2026-12-25", "佐川急便株式会社への不正アクセスに伴う見守りサービス「Qottaby」のお客さま情報の漏えいの可能性について 2026.12.25", "@")
+      ],
+      causes: ["vendor"], causeText: null,
+      certainty: "possible"
+    },
+    "関西電力送配電（見守り端末OTTADE!／佐川急便経由）": {
+      officialUrl: "https://www.ottade.jp/category/202612250600/",
+      events: [
+        E("vendor_notified", "2026-12-22", "12月22日 otta社から当社への報告を受領", "@"),
+        E("disclosed", "2026-12-25", "業務再委託先における個人情報漏えいの可能性について", "@")
+      ],
+      causes: ["vendor"], causeText: null,
+      certainty: "possible",
+      dataNote: "公式ページに公表日の明記がないため、個人情報保護委員会への報告日（12月25日）と公式発表ベースのまとめに基づき、公表日のイベントを2026年12月25日として記録しています。"
+    },
+    "バッファロー（修理品の返送と直販の発送／佐川急便経由）": {
+      officialUrl: "https://www.buffalo.jp/news/detail/20261225-01.html",
+      events: [
+        E("disclosed", "2026-12-25", "佐川急便株式会社への不正アクセスに伴うお客様情報流出の可能性について 2026/12/25", "@")
+      ],
+      causes: ["vendor"], causeText: null,
+      certainty: "possible",
+      dataNote: "公式発表には同社が連絡を受けた日の記載がないため、公表日のイベントのみを記録しています。"
+    },
+    "カインズ（商品の配送／佐川急便経由）": {
+      officialUrl: "https://www.cainz.co.jp/news/19480/",
+      events: [
+        E("disclosed", "2026-12-25", "配送委託先の佐川急便への不正アクセスに伴うお客様情報漏えいの可能性について 2026.12.25", "@")
+      ],
+      causes: ["vendor"], causeText: null,
+      certainty: "possible",
+      dataNote: "公式発表には同社が報告を受けた日の記載がないため、公表日のイベントのみを記録しています。"
+    },
+    "アドバンスト・メディア（商品などの配送／佐川急便経由）": {
+      officialUrl: "https://www.advanced-media.co.jp/newsrelease/13258/",
+      events: [
+        E("vendor_notified", "2026-12-21", "2026年12月21日（月）に同社から当社へ連絡があり、当社および当社の出荷業務委託先が配送を依頼した荷物の情報も、本件の対象に含まれることがわかりました", "@"),
+        E("disclosed", "2026-12-25", "佐川急便株式会社における不正アクセスに伴う個人情報漏えいの可能性について 2026年12月25日", "@")
+      ],
+      causes: ["vendor"], causeText: null,
+      certainty: "possible"
+    },
+    "デジタル庁（マイナポータルを利用した電子申請システム・法人設立等ワンストップサービス）": {
+      officialUrl: "https://www.digital.go.jp/press/20261225_01",
+      events: [
+        E("anomaly", "2026-12-19", "令和8年12月19日、マイナポータルから利用可能な申請システムにおいて複数のエラーを検知し、調査を開始した結果、不正アクセスが行われていたことが判明しました", "@"),
+        E("disclosed", "2026-12-25", "マイナポータルを利用した電子申請システム及び法人設立等ワンストップサービスへの不正アクセスによる個人情報の漏えいの可能性について 2026年12月25日", "@")
+      ],
+      causes: [], causeText: null,
+      certainty: "possible",
+      dataNote: "2026年12月22日に不正アクセスの検知とサービス停止が公表されましたが、その時点では漏えいの有無は示されておらず、12月25日に漏えいの可能性が初めて公表されたため、公表日は2026年12月25日として記録しています。"
     }
 
   };
