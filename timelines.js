@@ -11723,6 +11723,26 @@
       causes: [], causeText: null,
       certainty: "possible",
       dataNote: "2026年12月22日に不正アクセスの検知とサービス停止が公表されましたが、その時点では漏えいの有無は示されておらず、12月25日に漏えいの可能性が初めて公表されたため、公表日は2026年12月25日として記録しています。"
+    },
+    "クレディセゾン": {
+      officialUrl: "https://www.saisoncard.co.jp/customer-support/information/20261227/",
+      events: [
+        E("incident", "2026-11-28", "2026年11月28日（土）に第三者がこのIDを利用し、当該システムへの初期アクセスを得たものと推定しております", "@"),
+        E("access_confirmed", "2026-12-24", "2026年12月24日（木）、当社のシステムの稼働状況等を監視する内部向けシステムへの不正アクセスを確認いたしました", "@"),
+        E("disclosed", "2026-12-27", "当社システムへの不正アクセスに伴う個人情報の漏えいのおそれに関するお知らせとお詫び", "@")
+      ],
+      causes: ["credential"], causeText: "当該システムの組み込みIDの無効化が完全ではなかったため",
+      certainty: "possible"
+    },
+    "浜学園": {
+      officialUrl: "https://www.hamagakuen.co.jp/member/press/press-39837",
+      events: [
+        E("incident", "2026-12-24", "2026年12月24日、外部の第三者がマイページに不正にアクセスし、情報を取得しました", "@"),
+        E("anomaly", "2026-12-25", "12月25日に、不審な通信の記録から不正なアクセスに気づき", "@"),
+        E("disclosed", "2026-12-27", "不正アクセスによる個人情報の漏えいに関するお詫びとお知らせ 2026.12.27", "@")
+      ],
+      causes: [], causeText: null,
+      certainty: "confirmed"
     }
 
   };
