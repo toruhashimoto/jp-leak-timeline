@@ -11743,6 +11743,42 @@
       ],
       causes: [], causeText: null,
       certainty: "confirmed"
+    },
+    "クラシエ（商品や景品などの配送／佐川急便経由）": {
+      officialUrl: "https://www.kracie.co.jp/soudanshitsu/info/10193829_3856.html",
+      events: [
+        E("disclosed", "2026-12-28", "佐川急便株式会社への不正アクセスに伴う、個人情報漏えいの可能性に関するお知らせとお詫び 2026年12月28日", "@")
+      ],
+      causes: ["vendor"], causeText: null,
+      certainty: "possible",
+      dataNote: "公式発表には同社が佐川急便から報告を受けた日の記載がないため、公表日のイベントのみを記録しています。"
+    },
+    "コスモ石油マーケティング（コスモMyカーリースのキャンペーン賞品・佐川急便経由）": {
+      officialUrl: "https://www.cosmo-energy.co.jp/content/dam/corp/jp/ja/topics/2026/261228-01/261228jp_01.pdf",
+      events: [
+        E("vendor_notified", "2026-12-24", "同年12月24日に当社は、本キャンペーン事務局の運営を委託していた委託先企業を通じ、本キャンペーンの賞品配送先に関する個人情報が漏えいした可能性がある旨の報告を受けました", "@"),
+        E("disclosed", "2026-12-28", "「コスモMyカーリース」キャンペーン賞品配送に関する個人情報漏えいの可能性についてのお知らせ 2026年12月28日", "@")
+      ],
+      causes: ["vendor"], causeText: null,
+      certainty: "possible"
+    },
+    "ピー・シー・エー（佐川急便経由の配送）": {
+      officialUrl: "https://pca.jp/area_top/20261228.html",
+      events: [
+        E("vendor_notified", "2026-12-21", "佐川急便株式会社が運営するWebサイト「お荷物問い合わせサービス」に対して第三者による不正アクセスが発生し、配送に関連する個人情報が外部へ漏えいした可能性がある旨の報告が2026年12月21日に弊社にありました", "@"),
+        E("disclosed", "2026-12-28", "佐川急便株式会社における不正アクセス発生に伴う個人情報漏えいの可能性について", "@")
+      ],
+      causes: ["vendor"], causeText: null,
+      certainty: "possible"
+    },
+    "大林組（業務システムの開発委託先経由）": {
+      officialUrl: "https://www.obayashi.co.jp/news/detail/news20261228_3.html",
+      events: [
+        E("vendor_notified", "2026-12-21", "2026年12月21日に委託先から情報漏えいに関する連絡を受け、確認を行った結果、2013年頃および2021年頃に、当社がシステム開発用として委託先に提供した情報に含まれる個人情報が漏えいしたことが判明しました", "@"),
+        E("disclosed", "2026-12-28", "当社が利用する業務システムへの不正アクセスによる個人情報の漏えいについて 2026年12月28日", "@")
+      ],
+      causes: ["vendor"], causeText: null,
+      certainty: "confirmed"
     }
 
   };
