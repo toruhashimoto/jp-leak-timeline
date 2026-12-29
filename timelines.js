@@ -11779,6 +11779,65 @@
       ],
       causes: ["vendor"], causeText: null,
       certainty: "confirmed"
+    },
+    "co-meeting（Calsket・MatchingMap）": {
+      officialUrl: "https://www.co-meeting.co.jp/information-20261229/",
+      events: [
+        E("incident", "2026-07-17", "不正アクセスの期間は、2026年7月17日から20日までとのことです", "@"),
+        E("vendor_notified", "2026-12-27", "2026年12月27日、外部サービスの運営会社より、弊社が登録している情報に、第三者から不正なアクセスがあったとの通知を受けました", "@"),
+        E("disclosed", "2026-12-29", "不正アクセスによる個人情報漏えいのおそれに関するお知らせとお詫び（第一報） 2026年12月29日", "@")
+      ],
+      causes: ["credential"], causeText: "弊社が社内業務で使用していたアクセストークンが、第三者から不正に使用されました",
+      certainty: "possible"
+    },
+    "三井住友海上火災保険（採用候補者の情報・TalentX経由）": {
+      officialUrl: "https://www.ms-ins.com/news/fy2026/pdf/1229_1.pdf",
+      events: [
+        E("incident", "2026-12-20", "12月20日、TalentX社が提供する「MyTalent CRM」において、不正アクセスが発生しました", "@"),
+        E("vendor_notified", "2026-12-23", "当社のキャリア採用候補者情報が漏えいしたことが確認され、12月23日に同社から本件に関する報告を受けました", "@"),
+        E("disclosed", "2026-12-29", "TalentX社の不正アクセスに伴う情報漏えいについて 2026年12月29日", "@")
+      ],
+      causes: ["vendor"], causeText: null,
+      certainty: "confirmed"
+    },
+    "日立製作所（TalentX「MyTalent CRM」経由）": {
+      officialUrl: "https://www.hitachi.com/ja-jp/information/articles/2026/1229/",
+      events: [
+        E("access_confirmed", "2026-12-20", "2026年12月20日、TalentX社が提供する採用支援サービス「MyTalent CRM」において、第三者による不正アクセスが確認されました", "@"),
+        E("vendor_notified", "2026-12-24", "12月24日、TalentX社から日立に対し、日立に関連する個人情報4,711名分が漏えいしたとの報告がありました", "@"),
+        E("disclosed", "2026-12-29", "採用支援サービス「MyTalent CRM」への不正アクセスによる当社関連個人情報の漏えいについて 2026年12月29日", "@")
+      ],
+      causes: ["vendor"], causeText: null,
+      certainty: "confirmed"
+    },
+    "あいおいニッセイ同和損害保険（採用候補者の情報・TalentX経由）": {
+      officialUrl: "https://www.aioinissaydowa.co.jp/corporate/about/news/pdf/2026/news_2026122901543.pdf",
+      events: [
+        E("incident", "2026-12-20", "12月20日、TalentX社が提供する「MyTalent CRM」において、不正アクセスが発生しました", "@"),
+        E("vendor_notified", "2026-12-23", "当社のキャリア採用候補者情報が漏えいしたことが確認され、12月23日に同社から本件に関する報告を受けました", "@"),
+        E("disclosed", "2026-12-29", "TalentX社の不正アクセスに伴う情報漏えいについて 2026年12月29日", "@")
+      ],
+      causes: ["vendor"], causeText: null,
+      certainty: "confirmed"
+    },
+    "ゆりかもめ（公式サイトの問い合わせ）": {
+      officialUrl: "https://www.yurikamome.co.jp/company/news/e5bcf34f8b744a8955f78788dd5e833d_1.pdf",
+      events: [
+        E("anomaly", "2026-12-25", "12月25日、保守管理会社から、管理システムに不審なアクセスの痕跡を確認したため、直ちにお問い合わせページの一部についてネットワークからの遮断を実施したとの報告を受けました", "@"),
+        E("disclosed", "2026-12-29", "外部からの不正アクセスによるお客様の個人情報の漏えいの可能性について（お詫び） 令和8年12月29日", "@")
+      ],
+      causes: ["vuln"], causeText: "システムの脆弱性により不正アクセスが確認されました",
+      certainty: "possible"
+    },
+    "ヒューリンクス（公式サイトのお問い合わせフォーム）": {
+      officialUrl: "https://www.hulinks.co.jp/2026/12/29/apology_notice_2026/",
+      events: [
+        E("incident", "2026-12-26", "お問い合わせフォームで使用していたプラグインの脆弱性を悪用され、12月26日未明にWebサイトが改ざんされた", "@"),
+        E("anomaly", "2026-12-27", "2026年12月27日、当社Webサイトが改ざんされていることを確認し、同日14時55分にWebサイトを停止いたしました", "@"),
+        E("disclosed", "2026-12-29", "不正アクセスによる個人情報等の漏えいのおそれに関するお詫びとお知らせ 2026年12月29日", "@")
+      ],
+      causes: ["vuln"], causeText: "お問い合わせフォームで使用していたプラグインの脆弱性を悪用され",
+      certainty: "possible"
     }
 
   };
