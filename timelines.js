@@ -11870,6 +11870,15 @@
       ],
       causes: [], causeText: null,
       certainty: "confirmed"
+    },
+    "プエンテ（MCP Hub等）": {
+      officialUrl: "https://prtimes.jp/main/html/rd/p/000000094.000161935.html",
+      events: [
+        E("incident", "2026-12-30", "2026年12月30日3時35分頃（日本時間）から、当社サービスの権限設定の不備を突いた不正アクセスがありました", "@"),
+        E("disclosed", "2026-12-31", "当社サービスへの不正アクセスに関するお詫びとご報告 2026年12月31日", "@")
+      ],
+      causes: ["config"], causeText: "当社サービスの権限設定の不備を突いた不正アクセス",
+      certainty: "possible"
     }
 
   };
